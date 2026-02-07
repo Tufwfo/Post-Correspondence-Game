@@ -1,0 +1,4 @@
+repository "PostCorrespondanceGame/PostCorrespondanceGame@5773939067203@cloud"
+  path "/"
+    br "/main"
+    co "/main"
