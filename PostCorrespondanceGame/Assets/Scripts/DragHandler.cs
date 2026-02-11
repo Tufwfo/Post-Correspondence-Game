@@ -6,7 +6,8 @@ using UnityEngine.EventSystems;
 public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public static GameObject dominoBeingDragged;
-    public GameObject tempParent; 
+    private GameObject duplicateDomino;
+    private GameObject tempParent; 
     Vector3 startPosition;
     Transform startParent;
 
@@ -16,21 +17,26 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         startPosition = transform.position;
         startParent = transform.parent;
         GetComponent<CanvasGroup>().blocksRaycasts = false;
-        dominoBeingDragged.transform.SetParent(tempParent.transform);
+        duplicateDomino = Instantiate(dominoBeingDragged, transform.position, Quaternion.identity, GameObject.Find("Canvas").transform);
+        tempParent = GameObject.Find("DraggedObjectParent");
+        duplicateDomino.transform.SetParent(tempParent.transform);
+        dominoBeingDragged = duplicateDomino;
+        dominoBeingDragged.transform.localScale = new Vector3(1, 1.5f, 1);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = new Vector3(eventData.position.x, eventData.position.y, 10);
+        dominoBeingDragged.transform.position = new Vector3(eventData.position.x, eventData.position.y, 10);
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (dominoBeingDragged.transform.parent == tempParent)
+        if (dominoBeingDragged.transform.parent.name == "DraggedObjectParent")
         {
-            transform.position = startPosition;
+            Destroy(dominoBeingDragged);
         }
         transform.position = startPosition;
+
         dominoBeingDragged = null;
         GetComponent<CanvasGroup>().blocksRaycasts = true;
     }
