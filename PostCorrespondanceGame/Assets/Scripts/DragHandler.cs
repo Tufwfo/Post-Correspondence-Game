@@ -18,7 +18,8 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         startParent = transform.parent;
         GetComponent<CanvasGroup>().blocksRaycasts = false;
         duplicateDomino = Instantiate(dominoBeingDragged, transform.position, Quaternion.identity, GameObject.Find("Canvas").transform);
-        tempParent = GameObject.Find("DraggedObjectParent");
+        
+        tempParent = GameObject.Find("DraggedObjectParent"); //keeps domino rendered above everything while dragging
         duplicateDomino.transform.SetParent(tempParent.transform);
         dominoBeingDragged = duplicateDomino;
         dominoBeingDragged.transform.localScale = new Vector3(1, 1.5f, 1);

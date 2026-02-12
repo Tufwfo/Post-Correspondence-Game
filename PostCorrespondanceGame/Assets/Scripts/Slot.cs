@@ -2,30 +2,34 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 public class Slot : MonoBehaviour, IDropHandler
 {
-    public ScrollToEnd scroll;
+    public ScrollRect scrollRect;
 
     public void OnDrop(PointerEventData eventData)
     {
-        if (transform.childCount > 0)
-        {
-            Destroy(transform.GetChild(0).gameObject);
-        }
-        Transform slotHolder = transform.parent;
-        
-
-        if (DragHandler.dominoBeingDragged)
-        {
-            if (slotHolder.GetChild(slotHolder.childCount - 1) == transform)
+        if (transform.parent.name == "Solution") {
+            if (DragHandler.dominoBeingDragged)
             {
-                Instantiate(transform.gameObject, transform.position, Quaternion.identity, GameObject.Find("Solution").transform);
-                scroll.ScrollToNewSlot();
-            }
+                if (transform.childCount > 0)
+                {
+                    Destroy(transform.GetChild(0).gameObject);
+                }
+                Transform slotHolder = transform.parent;
 
-            DragHandler.dominoBeingDragged.transform.SetParent(transform);
+                if (slotHolder.GetChild(slotHolder.childCount - 1) == transform)
+                {
+                    Instantiate(transform.gameObject, transform.position, Quaternion.identity, GameObject.Find("Solution").transform);
+                    Canvas.ForceUpdateCanvases();
+                    scrollRect.horizontalNormalizedPosition = 1;
+                    Canvas.ForceUpdateCanvases();
+                }
+
+                DragHandler.dominoBeingDragged.transform.SetParent(transform);
+            }
         }
     }
 }

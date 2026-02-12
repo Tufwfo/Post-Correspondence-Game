@@ -10,7 +10,7 @@ public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
     {
         if (transform.childCount > 0)
         {
-            Destroy(transform.GetChild(0).gameObject);
+            Destroy(transform.gameObject);
         }
     }
 }
