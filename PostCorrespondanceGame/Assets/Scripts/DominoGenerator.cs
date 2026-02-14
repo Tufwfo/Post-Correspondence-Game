@@ -11,7 +11,10 @@ using Random = UnityEngine.Random;
 public class DominoGenerator : MonoBehaviour
 {
     public GameObject slot;
-    public int decoyCount;
+    public int randomDecoyCount;
+    public int halfBlankDecoyCount;
+    public int edgeDecoyCount; //made to look like start or end tiles
+    private List<Transform> newSlots = new List<Transform>();
     // Start is called before the first frame update
     void Start()
     {
@@ -133,29 +136,38 @@ public class DominoGenerator : MonoBehaviour
         }
 
 
-        int[] blankDecoyChance = { 80, 90, 100 }; //no blank, top blank, bottom blank
-        for (int i = 0; i < decoyCount; i++)
+        for (int i = 0; i < randomDecoyCount; i++)
         {
             //print("making decoys");
             string decoyTopText = "";
             string decoyBottomText = "";
-            for (int j = 0; j < Random.Range(1, 3); j++)
+            for (int j = 0; j < Random.Range(1, 4); j++)
             {
-                int randomNum = Random.Range(0, 100);
-                if (randomNum <= blankDecoyChance[0])
-                {
-                    decoyTopText += letters[Random.Range(0, letters.Length)];
-                    decoyBottomText += letters[Random.Range(0, letters.Length)];
-                } 
-                else if (randomNum <= blankDecoyChance[1])
-                {
-                    decoyBottomText += letters[Random.Range(0, letters.Length)];
-                } 
-                else
+                decoyTopText += letters[Random.Range(0, letters.Length)];
+            }
+            for (int j = 0; j < Random.Range(1, 4); j++)
+            {
+                decoyBottomText += letters[Random.Range(0, letters.Length)];
+            }
+            var newSlot = Instantiate(slot, this.transform);
+            newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = decoyTopText;
+            newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = decoyBottomText;
+        }
+
+        for(int i = 0; i < halfBlankDecoyCount; i++)
+        {
+            string decoyTopText = "";
+            string decoyBottomText = "";
+            if (Random.Range(0, 2) == 0)
+            {
+                for (int j = 0; j < Random.Range(1, 4); j++)
                 {
                     decoyTopText += letters[Random.Range(0, letters.Length)];
                 }
-                if (decoyTopText == decoyBottomText)
+            }
+            else
+            {
+                for(int j = 0; j < Random.Range(1, 4); j++)
                 {
                     decoyBottomText += letters[Random.Range(0, letters.Length)];
                 }
@@ -163,6 +175,79 @@ public class DominoGenerator : MonoBehaviour
             var newSlot = Instantiate(slot, this.transform);
             newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = decoyTopText;
             newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = decoyBottomText;
+        }
+
+        for (int i = 0; i < edgeDecoyCount; i++) 
+        {
+
+            string decoyTopText = "";
+            string decoyBottomText = "";
+            for (int j = 0; j < Random.Range(1, 4); j++)
+            {
+                decoyTopText += letters[Random.Range(0, letters.Length)];
+            }
+            if(Random.Range(0, 2) == 0) //starting tile
+            {
+                if(decoyTopText.Length > 2) //make bottom shorter
+                {
+                    decoyBottomText = decoyTopText.Substring(0, Random.Range(1, 3)); //1 or 2 letters long
+                }
+                else if(decoyTopText.Length < 2) //make bottom longer
+                {
+                    decoyBottomText = decoyTopText;
+                    decoyBottomText += letters[Random.Range(0, letters.Length)];
+                }
+                else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
+                {
+                    if(Random.Range(0, 2) == 0)
+                    {
+                        decoyBottomText = decoyTopText.Substring(0, 1);
+                    }
+                    else
+                    {
+                        decoyBottomText = decoyTopText;
+                        decoyBottomText += letters[Random.Range(0, letters.Length)];
+                    }
+                }
+            }
+            else //ending tile
+            {
+                if (decoyTopText.Length > 2) //make bottom shorter
+                {
+                    int randomNum = Random.Range(1, 3);
+                    decoyBottomText = decoyTopText[randomNum..]; //1 or 2 letters long
+                }
+                else if (decoyTopText.Length < 2) //make bottom longer
+                {
+                    decoyBottomText = decoyTopText;
+                    decoyBottomText = decoyBottomText.Insert(0, letters[Random.Range(0, letters.Length)].ToString());
+                }
+                else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
+                {
+                    if (Random.Range(0, 2) == 0)
+                    {
+                        decoyBottomText = decoyTopText[decoyTopText.Length - 1].ToString();
+                    }
+                    else
+                    {
+                        decoyBottomText = decoyTopText;
+                        decoyBottomText = decoyBottomText.Insert(0, letters[Random.Range(0, letters.Length)].ToString());
+                    }
+                }
+            }
+            var newSlot = Instantiate(slot, this.transform);
+            newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = decoyTopText;
+            newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = decoyBottomText;
+        }
+
+        for(int i = 0; i < this.transform.childCount-1; i++)
+        {
+            newSlots.Add(this.transform.GetChild(i));
+        }
+        newSlots = newSlots.OrderBy(i => Random.value).ToList();
+        for (int i = 0; i < newSlots.Count; i++)
+        {
+            newSlots[i].SetAsFirstSibling();
         }
     }
 

@@ -734,7 +734,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slot: {fileID: 5212030190514959746, guid: e3a5909eb1b232649bc31463723cbf96, type: 3}
-  decoyCount: 3
+  randomDecoyCount: 3
+  halfBlankDecoyCount: 3
+  edgeDecoyCount: 3
 --- !u!1 &1363590684
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
 {
@@ -13,4 +14,5 @@ public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
             Destroy(transform.gameObject);
         }
     }
+    
 }
