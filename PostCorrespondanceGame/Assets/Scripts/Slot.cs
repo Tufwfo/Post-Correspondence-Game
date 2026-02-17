@@ -8,6 +8,8 @@ using UnityEngine.UIElements;
 public class Slot : MonoBehaviour, IDropHandler
 {
     public ScrollRect scrollRect;
+    public Slot newSlot;
+    private Transform slotHolder;
 
     public void OnDrop(PointerEventData eventData)
     {
@@ -18,18 +20,23 @@ public class Slot : MonoBehaviour, IDropHandler
                 {
                     Destroy(transform.GetChild(0).gameObject);
                 }
-                Transform slotHolder = transform.parent;
+                slotHolder = transform.parent;
 
                 if (slotHolder.GetChild(slotHolder.childCount - 1) == transform)
                 {
-                    Instantiate(transform.gameObject, transform.position, Quaternion.identity, GameObject.Find("Solution").transform);
-                    Canvas.ForceUpdateCanvases();
-                    scrollRect.horizontalNormalizedPosition = 1;
-                    Canvas.ForceUpdateCanvases();
+                    CreateSlot();                    
                 }
 
                 DragHandler.dominoBeingDragged.transform.SetParent(transform);
             }
         }
+    }
+
+    public void CreateSlot()
+    {
+        Instantiate(newSlot, transform.position, Quaternion.identity, GameObject.Find("Solution").transform);
+        Canvas.ForceUpdateCanvases();
+        scrollRect.horizontalNormalizedPosition = 1;
+        Canvas.ForceUpdateCanvases();
     }
 }

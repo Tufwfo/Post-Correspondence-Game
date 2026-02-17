@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2853946096225606754}
   - component: {fileID: 7781284527894496504}
   - component: {fileID: 7495409380449491632}
-  - component: {fileID: 8199019187687349383}
+  - component: {fileID: 2391270867803094536}
   m_Layer: 5
   m_Name: Slot
   m_TagString: Untagged
@@ -131,7 +131,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &8199019187687349383
+--- !u!114 &2391270867803094536
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,10 +140,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5212030190514959746}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2a1f59ac5ac0844e9b0b31da6235d50, type: 3}
+  m_Script: {fileID: 11500000, guid: 0fb8ade4d3f92684b87f9c96f1dc4ccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scrollRect: {fileID: 0}
+  emptySlot: {fileID: 0}
 --- !u!1001 &6239158129315121284
 PrefabInstance:
   m_ObjectHideFlags: 0
