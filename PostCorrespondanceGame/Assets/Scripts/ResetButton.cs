@@ -1,12 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class ResetButton : MonoBehaviour
 {
-    public void RestartGame()
+    public GameObject slotHolder;
+
+    public void resetBoard()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name); // loads current scene
+        for(int i = slotHolder.transform.childCount - 2; i > -1; i--)
+        {
+            Destroy(slotHolder.transform.GetChild(i).gameObject);
+        }
+        SolutionChecker.Reset();
     }
 }

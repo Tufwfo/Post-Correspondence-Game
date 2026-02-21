@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,6 +11,8 @@ public class Slot : MonoBehaviour, IDropHandler
     public ScrollRect scrollRect;
     public Slot newSlot;
     private Transform slotHolder;
+    private List<string> topSolutionSplits;
+    private List<string> bottomSolutionSplits;
 
     public void OnDrop(PointerEventData eventData)
     {
@@ -24,7 +27,15 @@ public class Slot : MonoBehaviour, IDropHandler
 
                 if (slotHolder.GetChild(slotHolder.childCount - 1) == transform)
                 {
-                    CreateSlot();                    
+                    CreateSlot();
+                    SolutionChecker.AddDomino(DragHandler.dominoBeingDragged.transform.GetChild(1).GetComponent<TMP_Text>().text,
+                        DragHandler.dominoBeingDragged.transform.GetChild(2).GetComponent<TMP_Text>().text);
+                }
+                else
+                {
+                    SolutionChecker.InsertDomino(transform.GetSiblingIndex(),
+                        DragHandler.dominoBeingDragged.transform.GetChild(1).GetComponent<TMP_Text>().text,
+                        DragHandler.dominoBeingDragged.transform.GetChild(2).GetComponent<TMP_Text>().text);
                 }
 
                 DragHandler.dominoBeingDragged.transform.SetParent(transform);
@@ -39,4 +50,6 @@ public class Slot : MonoBehaviour, IDropHandler
         scrollRect.horizontalNormalizedPosition = 1;
         Canvas.ForceUpdateCanvases();
     }
+
+    
 }

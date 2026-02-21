@@ -155,6 +155,7 @@ public class DominoGenerator : MonoBehaviour
             var newSlot = Instantiate(slot, this.transform);
             newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = topSplits[i];
             newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = bottomSplits[i];
+            newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = this.transform.childCount.ToString();
         }
 
 

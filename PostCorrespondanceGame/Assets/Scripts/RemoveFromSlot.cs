@@ -11,6 +11,7 @@ public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
     {
         if (transform.childCount > 0)
         {
+            SolutionChecker.RemoveDomino(transform.GetSiblingIndex());
             Destroy(transform.gameObject);
         }
     }

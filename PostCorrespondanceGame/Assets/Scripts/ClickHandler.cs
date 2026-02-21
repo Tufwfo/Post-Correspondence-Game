@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -19,6 +20,8 @@ public class ClickHandler : MonoBehaviour, IPointerClickHandler
             slot = slotHolder.GetChild(slotHolder.childCount - 1).gameObject;
             slot.GetComponent<Slot>().CreateSlot();
             Instantiate(transform.GetChild(0), transform.position, Quaternion.identity, slot.transform);
+            SolutionChecker.AddDomino(transform.GetChild(0).transform.GetChild(1).GetComponent<TMP_Text>().text,
+                        transform.GetChild(0).transform.GetChild(2).GetComponent<TMP_Text>().text);
         }
     }
 }

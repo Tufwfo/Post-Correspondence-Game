@@ -1,0 +1,58 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public class SolutionChecker : MonoBehaviour
+{
+    private static List<string> topSolutionSplits = new List<string>();
+    private static List<string> bottomSolutionSplits = new List<string>();
+
+    public static void InsertDomino(int index, string topSplit, string bottomSplit)
+    {
+        print("insert");
+        topSolutionSplits.Insert(index, topSplit);
+        bottomSolutionSplits.Insert(index, bottomSplit);
+        CheckSolution();
+    }
+
+    public static void AddDomino(string topSplit, string bottomSplit)
+    {
+        print("add");
+        topSolutionSplits.Add(topSplit);
+        bottomSolutionSplits.Add(bottomSplit);
+        CheckSolution();
+    }
+
+    public static void RemoveDomino(int index) 
+    {
+        print("remove");
+        topSolutionSplits.RemoveAt(index);
+        bottomSolutionSplits.RemoveAt(index);
+    }
+
+    public static void Reset()
+    {
+        topSolutionSplits.Clear();
+        bottomSolutionSplits.Clear();
+    }
+
+    public static void CheckSolution()
+    {
+        string topSolution = "";
+        string bottomSolution = "";
+        foreach (var item in topSolutionSplits)
+        {
+                topSolution += item.ToString();
+        }
+        foreach (var item in bottomSolutionSplits)
+        {
+                bottomSolution += item.ToString();
+        }
+        print($"{topSolution}, {bottomSolution}");
+        if (topSolution == bottomSolution)
+        {
+            print("win");
+        }
+    }
+}
