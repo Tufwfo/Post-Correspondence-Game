@@ -41,6 +41,14 @@ public class Slot : MonoBehaviour, IDropHandler
                 DragHandler.dominoBeingDragged.transform.SetParent(transform);
             }
         }
+        else if (transform.parent.name == "Tiles")
+        {
+            if (DragHandler.dominoBeingDragged)
+            {
+                Instantiate(DragHandler.originalDomino, DragHandler.originalDomino.transform.parent).transform.SetSiblingIndex(transform.GetSiblingIndex());
+                DragHandler.deleteOriginal = true;
+            }
+        }
     }
 
     public void CreateSlot()

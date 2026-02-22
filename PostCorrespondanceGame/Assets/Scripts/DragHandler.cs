@@ -6,6 +6,8 @@ using UnityEngine.EventSystems;
 public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public static GameObject dominoBeingDragged;
+    public static GameObject originalDomino;
+    public static bool deleteOriginal = false;
     private GameObject duplicateDomino;
     private GameObject tempParent; 
     Vector3 startPosition;
@@ -14,6 +16,7 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     public void OnBeginDrag(PointerEventData eventData)
     {
         dominoBeingDragged = gameObject;
+        originalDomino = transform.parent.gameObject;
         startPosition = transform.position;
         startParent = transform.parent;
         GetComponent<CanvasGroup>().blocksRaycasts = false;
@@ -36,9 +39,15 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         {
             Destroy(dominoBeingDragged);
         }
+        if (deleteOriginal)
+        {
+            Destroy(originalDomino);
+        }
         transform.position = startPosition;
 
         dominoBeingDragged = null;
+        originalDomino = null;
         GetComponent<CanvasGroup>().blocksRaycasts = true;
+        deleteOriginal = false;
     }
 }

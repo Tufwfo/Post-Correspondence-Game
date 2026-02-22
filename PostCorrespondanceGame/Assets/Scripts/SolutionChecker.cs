@@ -49,10 +49,10 @@ public class SolutionChecker : MonoBehaviour
         {
                 bottomSolution += item.ToString();
         }
-        print($"{topSolution}, {bottomSolution}");
+        //print($"{topSolution}, {bottomSolution}");
         if (topSolution == bottomSolution)
         {
-            print("win");
+            GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
         }
     }
 }
