@@ -8,5 +8,6 @@ public class NewGameButton : MonoBehaviour
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name); // loads current scene
+        SolutionChecker.Reset();
     }
 }

@@ -26,9 +26,17 @@ public class SolutionChecker : MonoBehaviour
 
     public static void RemoveDomino(int index) 
     {
-        print("remove");
+        
         topSolutionSplits.RemoveAt(index);
         bottomSolutionSplits.RemoveAt(index);
+        foreach (string topSplit in topSolutionSplits)
+        {
+            print($"{topSplit}");
+        }
+        foreach (string bottomSplit in bottomSolutionSplits)
+        {
+            print(bottomSplit);
+        }
     }
 
     public static void Reset()

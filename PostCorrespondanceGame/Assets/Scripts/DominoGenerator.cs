@@ -37,12 +37,30 @@ public class DominoGenerator : MonoBehaviour
                 topSolution = topSolution[splitLength..];
             }
         }
+        List<int> topSplitLength = new List<int>();
+        int totalTopSplitLength = 0;
+        foreach (var topSplit in topSplits) 
+        {
+            totalTopSplitLength += topSplit.Length;
+            topSplitLength.Add(totalTopSplitLength);
+        }
 
         string bottomSolution = solution;
         List<string> bottomSplits = new List<string>();
+        int bottomSplitLength = 0;
         while (bottomSolution.Length > 0)
         {
-            int splitLength = Random.Range(1, 3);
+            int splitLength = Random.Range(1, 4);
+            print("begin bottom solution");
+            if(bottomSplits.Count < topSplitLength.Count)
+            {
+                splitLength = topSplitLength[bottomSplits.Count] - bottomSplitLength;
+                while (bottomSplitLength + splitLength == topSplitLength[bottomSplits.Count])
+                {
+                    splitLength = Random.Range(1, 4);
+                }
+            }
+
             if (splitLength >= bottomSolution.Length)
             {
                 bottomSplits.Add(bottomSolution);
@@ -52,6 +70,7 @@ public class DominoGenerator : MonoBehaviour
             {
                 bottomSplits.Add(bottomSolution.Substring(0, splitLength));
                 bottomSolution = bottomSolution[splitLength..];
+                bottomSplitLength += splitLength;
             }
         }
 
