@@ -10,15 +10,16 @@ using Random = UnityEngine.Random;
 public class DominoGenerator : MonoBehaviour
 {
     public GameObject slot;
+    public int minSolutionLength;
+    public int maxSolutionLength;
     public int randomDecoyCount;
     public int halfBlankDecoyCount;
     public int edgeDecoyCount; //made to look like start or end tiles
     private List<Transform> newSlots = new List<Transform>();
-    // Start is called before the first frame update
+
     void Start()
     {
-
-        int solutionLength = Random.Range(5, 11);
+        int solutionLength = Random.Range(minSolutionLength, maxSolutionLength+1);
         string solution = CreateString(solutionLength);
         print(solution);
 
@@ -167,14 +168,17 @@ public class DominoGenerator : MonoBehaviour
                 topSplits.Add(CreateString(1));
             }
         }
-        
-        for(int i = 0; i < topSplits.Count; i++)
+
+        for (int i = 0; i < topSplits.Count; i++)
         {
             print($"generating tiles {i}/{topSplits.Count} {bottomSplits.Count}");
             var newSlot = Instantiate(slot, this.transform);
             newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = topSplits[i];
             newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = bottomSplits[i];
-            newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = this.transform.childCount.ToString();
+            if (MainMenu.showSolution)
+            {
+                newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = this.transform.childCount.ToString();
+            }
         }
 
 
