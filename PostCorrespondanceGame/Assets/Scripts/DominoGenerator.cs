@@ -10,19 +10,62 @@ using Random = UnityEngine.Random;
 public class DominoGenerator : MonoBehaviour
 {
     public GameObject slot;
-    public int minSolutionLength;
-    public int maxSolutionLength;
-    public int randomDecoyCount;
-    public int halfBlankDecoyCount;
-    public int edgeDecoyCount; //made to look like start or end tiles
+    public static int minSolutionLength;
+    public static int maxSolutionLength;
+    public static int randomDecoyCount;
+    public static int halfBlankDecoyCount;
+    public static int edgeDecoyCount; //made to look like start or end tiles
+    private bool useWords = DifficultySelection.useWords;
     private List<Transform> newSlots = new List<Transform>();
+    private string[] threeLetterWords = System.IO.File.ReadAllLines(@"3 letter words.txt");
+    private string[] fourLetterWords = System.IO.File.ReadAllLines(@"4 letter words.txt");
+    private string[] fiveLetterWords = System.IO.File.ReadAllLines(@"5 letter words.txt");
 
     void Start()
     {
-        int solutionLength = Random.Range(minSolutionLength, maxSolutionLength+1);
-        string solution = CreateString(solutionLength);
-        print(solution);
+        int solutionLength = Random.Range(minSolutionLength, maxSolutionLength + 1);
+        string solution = "";
+        if (useWords)
+        {
+            while(solutionLength > 0)
+            {
+                if(solutionLength > 3)
+                {
+                    switch (Random.Range(3, 6))
+                    {
+                        case 3:
+                            solution += threeLetterWords[Random.Range(0, threeLetterWords.Length)];
+                            solutionLength -= 3;
+                            break;
 
+                        case 4:
+                            solution += fourLetterWords[Random.Range(0, fourLetterWords.Length)];
+                            solutionLength -= 4;
+                            break;
+
+                        case 5:
+                            solution += fiveLetterWords[Random.Range(0, fiveLetterWords.Length)].ToUpper();
+                            solutionLength -= 5;
+                            break;
+                    }
+                }
+                else if(solutionLength > 1 && solutionLength < 4)
+                {
+                    solution += threeLetterWords[Random.Range(0, threeLetterWords.Length)];
+                    solutionLength = 0;
+                }
+                else
+                {
+                    solutionLength = 0;
+                }
+            }
+        }
+        else
+        {
+            solution = CreateString(solutionLength);
+            print(solution);
+        }
+        
         string topSolution = solution;
         List<string> topSplits = new List<string>();
         while (topSolution.Length > 0)
@@ -175,10 +218,9 @@ public class DominoGenerator : MonoBehaviour
             var newSlot = Instantiate(slot, this.transform);
             newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = topSplits[i];
             newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = bottomSplits[i];
-            if (MainMenu.showSolution)
-            {
-                newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = this.transform.childCount.ToString();
-            }
+            newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = this.transform.childCount.ToString();
+            newSlot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().enabled = false;
+            
         }
 
 
@@ -290,5 +332,13 @@ public class DominoGenerator : MonoBehaviour
             startingText += letters[Random.Range(0, letters.Length)];
         }
         return startingText;
+    }
+
+    public void toggleSolution(bool toggleValue)
+    {
+        foreach (var slot in newSlots) 
+        {
+            slot.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().enabled = toggleValue;
+        }
     }
 }
