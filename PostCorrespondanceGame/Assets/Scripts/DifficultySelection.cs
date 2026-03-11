@@ -14,6 +14,8 @@ public class DifficultySelection : MonoBehaviour
     {
         DominoGenerator.minSolutionLength = 3;
         DominoGenerator.maxSolutionLength = 6;
+        DominoGenerator.minLettersPerTile = 1;
+        DominoGenerator.maxLettersPerTile = 2;
         DominoGenerator.randomDecoyCount = 3;
         DominoGenerator.halfBlankDecoyCount = 1;
         DominoGenerator.edgeDecoyCount = 1;
@@ -24,6 +26,8 @@ public class DifficultySelection : MonoBehaviour
     {
         DominoGenerator.minSolutionLength = 5;
         DominoGenerator.maxSolutionLength = 10;
+        DominoGenerator.minLettersPerTile = 1;
+        DominoGenerator.minLettersPerTile = 3;
         DominoGenerator.randomDecoyCount = 3;
         DominoGenerator.halfBlankDecoyCount = 3;
         DominoGenerator.edgeDecoyCount = 3;
@@ -34,6 +38,8 @@ public class DifficultySelection : MonoBehaviour
     {
         DominoGenerator.minSolutionLength = 7;
         DominoGenerator.maxSolutionLength = 12;
+        DominoGenerator.minLettersPerTile = 2;
+        DominoGenerator.minLettersPerTile = 4;
         DominoGenerator.randomDecoyCount = 2;
         DominoGenerator.halfBlankDecoyCount = 3;
         DominoGenerator.edgeDecoyCount = 5;

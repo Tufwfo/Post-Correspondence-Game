@@ -57,8 +57,7 @@ public class SolutionChecker : MonoBehaviour
         {
                 bottomSolution += item.ToString();
         }
-        //print($"{topSolution}, {bottomSolution}");
-        if (topSolution == bottomSolution)
+        if (string.Equals(topSolution.Trim(), bottomSolution.Trim()))
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
         }
