@@ -10,6 +10,20 @@ public class DifficultySelection : MonoBehaviour
     public Toggle useLettersToggle;
     public Toggle useWordsToggle;
     public static bool useWords = false;
+
+    public void Start()
+    {
+        print(useWords);
+        if (useWords)
+        {
+            UseWords(true);
+        }
+        else
+        {
+            UseLetters(true);
+        }
+
+    }
     public void EasyGame()
     {
         DominoGenerator.minSolutionLength = 3;
