@@ -54,21 +54,21 @@ public class DominoGenerator : MonoBehaviour
                     {
                         case 3:
                             string word = threeLetterWords[Random.Range(0, threeLetterWords.Count)];
-                            string cleanWord = Regex.Replace(word, @"\n", "");
+                            string cleanWord = word.Trim(' ', '\n');
                             solution += cleanWord;
                             solutionLength -= 3;
                             break;
 
                         case 4:
                             word = fourLetterWords[Random.Range(0, fourLetterWords.Count)];
-                            cleanWord = Regex.Replace(word, @"\n", "");
+                            cleanWord = word.Trim(' ', '\n');
                             solution += cleanWord;
                             solutionLength -= 4;
                             break;
 
                         case 5:
                             word = fiveLetterWords[Random.Range(0, fiveLetterWords.Count)].ToUpper();
-                            cleanWord = Regex.Replace(word, @"\n", "");
+                            cleanWord = word.Trim(' ', '\n');
                             solution += cleanWord;
                             solutionLength -= 5;
                             break;
@@ -93,6 +93,7 @@ public class DominoGenerator : MonoBehaviour
         }
 
         solution = solution.Trim();
+        solution = solution.Replace("\r", "");
         string topSolution = solution;
         List<string> topSplits = new List<string>();
         while (topSolution.Length > 0)
@@ -218,24 +219,30 @@ public class DominoGenerator : MonoBehaviour
 
         if(topSplits.Count > bottomSplits.Count)
         {
-            if (topSplits[topSplits.Count-1] != "")
+            while(topSplits.Count != bottomSplits.Count)
             {
-                bottomSplits.Add("");
-            }
-            else
-            {
-                bottomSplits.Add(CreateString(1));
+                if (topSplits[topSplits.Count - 1] != "")
+                {
+                    bottomSplits.Add("");
+                }
+                else
+                {
+                    bottomSplits.Add(CreateString(1));
+                }
             }
         }
         else if(topSplits.Count < bottomSplits.Count)
         {
-            if (bottomSplits[bottomSplits.Count-1] != "")
+            while(topSplits.Count != bottomSplits.Count)
             {
-                topSplits.Add("");
-            }
-            else
-            {
-                topSplits.Add(CreateString(1));
+                if (bottomSplits[bottomSplits.Count - 1] != "")
+                {
+                    topSplits.Add("");
+                }
+                else
+                {
+                    topSplits.Add(CreateString(1));
+                }
             }
         }
 
@@ -253,9 +260,16 @@ public class DominoGenerator : MonoBehaviour
         for (int i = 0; i < randomDecoyCount; i++)
         {
             print($"making random decoys {i}/{randomDecoyCount}");
+            string decoyTopText = "";
+            string decoyBottomText = "";
+            while(decoyTopText == decoyBottomText)
+            {
+                decoyTopText = CreateString(Random.Range(minLettersPerTile, maxLettersPerTile + 1));
+                decoyBottomText = CreateString(Random.Range(minLettersPerTile, maxLettersPerTile + 1));
+            }
             var newSlot = Instantiate(slot, this.transform);
-            newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = CreateString(Random.Range(1, 4));
-            newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = CreateString(Random.Range(1, 4));
+            newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = decoyTopText;
+            newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = decoyBottomText;
         }
 
         for(int i = 0; i < halfBlankDecoyCount; i++)
@@ -279,55 +293,59 @@ public class DominoGenerator : MonoBehaviour
         for (int i = 0; i < edgeDecoyCount; i++) 
         {
             print($"making edge decoys {i}/{edgeDecoyCount}");
-            string decoyTopText = CreateString(Random.Range(minLettersPerTile, maxLettersPerTile + 1));
+            string decoyTopText = "";
             string decoyBottomText = "";
-            if(Random.Range(0, 2) == 0) //starting tile
+            while(decoyTopText == decoyBottomText)
             {
-                print("start tile");
-                if(decoyTopText.Length > 2) //make bottom shorter
+                decoyTopText = CreateString(Random.Range(minLettersPerTile, maxLettersPerTile + 1));
+                if (Random.Range(0, 2) == 0) //starting tile
                 {
-                    decoyBottomText = decoyTopText.Substring(0, Random.Range(1, 3)); //1 or 2 letters long
-                }
-                else if(decoyTopText.Length < 2) //make bottom longer
-                {
-                    decoyBottomText = CreateString(1, decoyTopText);
-                }
-                else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
-                {
-                    if(Random.Range(0, 2) == 0)
+                    print("start tile");
+                    if (decoyTopText.Length > 2) //make bottom shorter
                     {
-                        decoyBottomText = decoyTopText.Substring(0, 1);
+                        decoyBottomText = decoyTopText.Substring(0, Random.Range(1, 3)); //1 or 2 letters long
                     }
-                    else
+                    else if (decoyTopText.Length < 2) //make bottom longer
                     {
-                        decoyBottomText = decoyTopText;
                         decoyBottomText = CreateString(1, decoyTopText);
                     }
-                }
-            }
-            else //ending tile
-            {
-                print("end tile");
-                if (decoyTopText.Length > 2) //make bottom shorter
-                {
-                    int randomNum = Random.Range(1, 3);
-                    decoyBottomText = decoyTopText[randomNum..]; //1 or 2 letters long
-                }
-                else if (decoyTopText.Length < 2) //make bottom longer
-                {
-                    decoyBottomText = decoyTopText;
-                    decoyBottomText = decoyBottomText.Insert(0, CreateString(1));
-                }
-                else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
-                {
-                    if (Random.Range(0, 2) == 0)
+                    else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
                     {
-                        decoyBottomText = decoyTopText[decoyTopText.Length - 1].ToString();
+                        if (Random.Range(0, 2) == 0)
+                        {
+                            decoyBottomText = decoyTopText.Substring(0, 1);
+                        }
+                        else
+                        {
+                            decoyBottomText = decoyTopText;
+                            decoyBottomText = CreateString(1, decoyTopText);
+                        }
                     }
-                    else
+                }
+                else //ending tile
+                {
+                    print("end tile");
+                    if (decoyTopText.Length > 2) //make bottom shorter
+                    {
+                        int randomNum = Random.Range(1, 3);
+                        decoyBottomText = decoyTopText[randomNum..]; //1 or 2 letters long
+                    }
+                    else if (decoyTopText.Length < 2) //make bottom longer
                     {
                         decoyBottomText = decoyTopText;
-                        decoyBottomText = decoyBottomText.Insert(0, CreateString(0));
+                        decoyBottomText = decoyBottomText.Insert(0, CreateString(1));
+                    }
+                    else if (decoyTopText.Length == 2) //randomly choose when 2 letters long
+                    {
+                        if (Random.Range(0, 2) == 0)
+                        {
+                            decoyBottomText = decoyTopText[decoyTopText.Length - 1].ToString();
+                        }
+                        else
+                        {
+                            decoyBottomText = decoyTopText;
+                            decoyBottomText = decoyBottomText.Insert(0, CreateString(0));
+                        }
                     }
                 }
             }

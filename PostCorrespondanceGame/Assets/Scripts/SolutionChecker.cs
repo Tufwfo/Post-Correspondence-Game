@@ -11,6 +11,8 @@ public class SolutionChecker : MonoBehaviour
     public static void InsertDomino(int index, string topSplit, string bottomSplit)
     {
         print("insert");
+        topSolutionSplits.RemoveAt(index);
+        bottomSolutionSplits.RemoveAt(index);
         topSolutionSplits.Insert(index, topSplit);
         bottomSolutionSplits.Insert(index, bottomSplit);
         CheckSolution();
@@ -57,7 +59,7 @@ public class SolutionChecker : MonoBehaviour
         {
                 bottomSolution += item.ToString();
         }
-        if (string.Equals(topSolution.Trim(), bottomSolution.Trim()))
+        if (string.Equals(topSolution, bottomSolution))
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
         }
