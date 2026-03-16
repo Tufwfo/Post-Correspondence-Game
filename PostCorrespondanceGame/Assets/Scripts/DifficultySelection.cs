@@ -13,7 +13,6 @@ public class DifficultySelection : MonoBehaviour
 
     public void Start()
     {
-        print(useWords);
         if (useWords)
         {
             UseWords(true);

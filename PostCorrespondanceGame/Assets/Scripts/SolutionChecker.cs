@@ -45,6 +45,7 @@ public class SolutionChecker : MonoBehaviour
     {
         topSolutionSplits.Clear();
         bottomSolutionSplits.Clear();
+        GameObject.Find("Win Text").GetComponent<WinText>().DisableText();
     }
 
     public static void CheckSolution()

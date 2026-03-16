@@ -2756,23 +2756,22 @@ MonoBehaviour:
     Tiles
     can be used any number of times
 
+    Drag the space around the tiles to move
+    them side-to-side
 
-    Drag tiles onto other tiles in your solution
-    to change them
-
+    Drag tiles onto other tiles in your solution to change
+    them
 
     Drag tiles onto other tiles in your pool to reorganise them
-
 
     If
     a tile is blank on one side that counts as nothing
 
+    Find a set of tiles with
+    the same letters in the same order on top as on the bottom to win
 
-    Find a set of tiles
-    with the same letters on top as on the bottom to win
-
-    The following examples
-    are valid solutions'
+    The following
+    examples are valid solutions'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2799,7 +2798,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36.95
+  m_fontSize: 42.45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
