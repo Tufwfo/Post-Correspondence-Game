@@ -45,7 +45,15 @@ public class Slot : MonoBehaviour, IDropHandler
         {
             if (DragHandler.dominoBeingDragged)
             {
-                Instantiate(DragHandler.originalDomino, DragHandler.originalDomino.transform.parent).transform.SetSiblingIndex(transform.GetSiblingIndex());
+                //DragHandler.originalDomino.GetComponent<CanvasGroup>().blocksRaycasts = true;
+                if(DragHandler.originalDomino.transform.GetSiblingIndex() > transform.GetSiblingIndex())
+                {
+                    Instantiate(DragHandler.originalDomino, DragHandler.originalDomino.transform.parent).transform.SetSiblingIndex(transform.GetSiblingIndex());
+                }
+                else
+                {
+                    Instantiate(DragHandler.originalDomino, DragHandler.originalDomino.transform.parent).transform.SetSiblingIndex(transform.GetSiblingIndex()+1);
+                }
                 DragHandler.deleteOriginal = true;
             }
         }

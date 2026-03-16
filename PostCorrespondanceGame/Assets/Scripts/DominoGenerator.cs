@@ -21,9 +21,6 @@ public class DominoGenerator : MonoBehaviour
     public static int edgeDecoyCount; //made to look like start or end tiles
     private bool useWords = DifficultySelection.useWords;
     private List<Transform> newSlots = new List<Transform>();
-    //private string[] threeLetterWords = System.IO.File.ReadAllLines(@"3 letter words.txt");
-    //private string[] fourLetterWords = System.IO.File.ReadAllLines(@"4 letter words.txt");
-    //private string[] fiveLetterWords = System.IO.File.ReadAllLines(@"5 letter words.txt");
     public TextAsset threeLetterWordsFile;
     public TextAsset fourLetterWordsFile;
     public TextAsset fiveLetterWordsFile;
