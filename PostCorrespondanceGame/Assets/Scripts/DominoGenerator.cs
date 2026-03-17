@@ -124,9 +124,20 @@ public class DominoGenerator : MonoBehaviour
             if(bottomSplits.Count < topSplitLength.Count)
             {
                 splitLength = topSplitLength[bottomSplits.Count] - bottomSplitLength;
+                int loops = 0;
                 while (bottomSplitLength + splitLength == topSplitLength[bottomSplits.Count])
                 {
-                    splitLength = Random.Range(1, 4);
+                    if(loops < 1000)
+                    {
+                        splitLength = Random.Range(minLettersPerTile, maxLettersPerTile + 1);
+                        loops++;
+                    }
+                    else
+                    {
+                        splitLength = Random.Range(1, maxLettersPerTile + 1);
+                        loops++;
+                    }
+                    
                 }
             }
 
