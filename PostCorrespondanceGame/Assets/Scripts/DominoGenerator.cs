@@ -160,14 +160,14 @@ public class DominoGenerator : MonoBehaviour
             for (int i = 0; i < topSplits.Count - bottomSplits.Count; i++)
             {
                 print("bottom blank");
-                if (Random.Range(0, 2) == 0) //empty space at start
-                {
-                    bottomSplits.Insert(0, "");
-                }
-                else // empty space at end
-                {
+                //if (Random.Range(0, 2) == 0) //empty space at start
+                //{
+                //    bottomSplits.Insert(0, "");
+                //}
+                //else // empty space at end
+                //{
                     bottomSplits.Add("");
-                }
+                //}
             }
         }
         else if (topSplits.Count < bottomSplits.Count)
@@ -175,37 +175,37 @@ public class DominoGenerator : MonoBehaviour
             for (int i = 0; i < bottomSplits.Count - topSplits.Count; i++)
             {
                 print("top blank");
-                if (Random.Range(0, 2) == 0) //empty space at start
-                {
-                    topSplits.Insert(0, "");
-                }
-                else // empty space at end
-                {
+                //if (Random.Range(0, 2) == 0) //empty space at start
+                //{
+                //    topSplits.Insert(0, "");
+                //}
+                //else // empty space at end
+                //{
                     topSplits.Add("");
-                }
+                //}
             }
         }
         else
         {
             print("blank on both ends");
-            if (Random.Range(0, 2) == 0) //empty at start on top and end on bottom
-            {
-                int numOfSpaces = Random.Range(1, 3);
-                for (int i = 0; i < numOfSpaces; i++)
-                {
-                    topSplits.Insert(0, "");
-                    bottomSplits.Add("");
-                }
-            }
-            else
-            {
-                int numOfSpaces = Random.Range(1, 3);
-                for (int i = 0; i < numOfSpaces; i++)
-                {
-                    topSplits.Add("");
-                    bottomSplits.Insert(0, "");
-                }
-            }
+            //if (Random.Range(0, 2) == 0) //empty at start on top and end on bottom
+            //{
+            //    int numOfSpaces = Random.Range(1, 3);
+            //    for (int i = 0; i < numOfSpaces; i++)
+            //    {
+            //        topSplits.Insert(0, "");
+            //        bottomSplits.Add("");
+            //    }
+            //}
+            //else
+            //{
+            //    int numOfSpaces = Random.Range(1, 3);
+            //    for (int i = 0; i < numOfSpaces; i++)
+            //    {
+            //        topSplits.Add("");
+            //        bottomSplits.Insert(0, "");
+            //    }
+            //}
         }
 
         for(int i = 0; i < topSplits.Count && i < bottomSplits.Count; i++)
