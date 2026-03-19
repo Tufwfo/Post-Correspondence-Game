@@ -12,13 +12,13 @@ using Random = UnityEngine.Random;
 public class DominoGenerator : MonoBehaviour
 {
     public GameObject slot;
-    public static int minSolutionLength;
-    public static int maxSolutionLength;
-    public static int minLettersPerTile;
-    public static int maxLettersPerTile;
-    public static int randomDecoyCount;
-    public static int halfBlankDecoyCount;
-    public static int edgeDecoyCount; //made to look like start or end tiles
+    public static int minSolutionLength = 5;
+    public static int maxSolutionLength = 10;
+    public static int minLettersPerTile = 1;
+    public static int maxLettersPerTile = 3;
+    public static int randomDecoyCount = 3;
+    public static int halfBlankDecoyCount = 3;
+    public static int edgeDecoyCount = 3; //made to look like start or end tiles
     private bool useWords = DifficultySelection.useWords;
     private List<Transform> newSlots = new List<Transform>();
     public TextAsset threeLetterWordsFile;

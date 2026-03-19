@@ -48,7 +48,7 @@ public class SolutionChecker : MonoBehaviour
         GameObject.Find("Win Text").GetComponent<WinText>().DisableText();
     }
 
-    public static void CheckSolution()
+    public static bool CheckSolution()
     {
         string topSolution = "";
         string bottomSolution = "";
@@ -63,6 +63,11 @@ public class SolutionChecker : MonoBehaviour
         if (string.Equals(topSolution, bottomSolution))
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 }
