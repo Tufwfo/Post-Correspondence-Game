@@ -256,7 +256,7 @@ public class DominoGenerator : MonoBehaviour
 
         for (int i = 0; i < topSplits.Count; i++)
         {
-            print($"generating tiles {i}/{topSplits.Count} {bottomSplits.Count}");
+            //print($"generating tiles {i}/{topSplits.Count} {bottomSplits.Count}");
             var newSlot = Instantiate(slot, this.transform);
             newSlot.transform.GetChild(0).GetChild(1).GetComponent<TMP_Text>().text = topSplits[i];
             newSlot.transform.GetChild(0).GetChild(2).GetComponent<TMP_Text>().text = bottomSplits[i];
@@ -267,7 +267,7 @@ public class DominoGenerator : MonoBehaviour
 
         for (int i = 0; i < randomDecoyCount; i++)
         {
-            print($"making random decoys {i}/{randomDecoyCount}");
+            //print($"making random decoys {i}/{randomDecoyCount}");
             string decoyTopText = "";
             string decoyBottomText = "";
             while(decoyTopText == decoyBottomText)
@@ -282,7 +282,7 @@ public class DominoGenerator : MonoBehaviour
 
         for(int i = 0; i < halfBlankDecoyCount; i++)
         {
-            print($"making half blank decoys {i}/{halfBlankDecoyCount}");
+            //print($"making half blank decoys {i}/{halfBlankDecoyCount}");
             string decoyTopText = "";
             string decoyBottomText = "";
             if (Random.Range(0, 2) == 0)
@@ -300,7 +300,7 @@ public class DominoGenerator : MonoBehaviour
 
         for (int i = 0; i < edgeDecoyCount; i++) 
         {
-            print($"making edge decoys {i}/{edgeDecoyCount}");
+            //print($"making edge decoys {i}/{edgeDecoyCount}");
             string decoyTopText = "";
             string decoyBottomText = "";
             while(decoyTopText == decoyBottomText)
@@ -364,13 +364,13 @@ public class DominoGenerator : MonoBehaviour
 
         for(int i = 0; i < this.transform.childCount; i++)
         {
-            print($"adding slots to hierarchy {i}/{transform.childCount}");
+            //print($"adding slots to hierarchy {i}/{transform.childCount}");
             newSlots.Add(this.transform.GetChild(i));
         }
         newSlots = newSlots.OrderBy(i => Random.value).ToList();
         for (int i = 0; i < newSlots.Count; i++)
         {
-            print($"randomising order {i}/{newSlots.Count}");
+            //print($"randomising order {i}/{newSlots.Count}");
             newSlots[i].SetAsFirstSibling();
         }
     }
