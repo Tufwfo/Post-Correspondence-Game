@@ -13,7 +13,7 @@ public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
         {
             SolutionChecker.RemoveDomino(transform.GetSiblingIndex());
             Destroy(transform.gameObject);
+            Hint.ResetHint();
         }
     }
-    
 }
