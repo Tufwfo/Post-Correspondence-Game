@@ -10,6 +10,8 @@ public class DifficultySelection : MonoBehaviour
     public Toggle useLettersToggle;
     public Toggle useWordsToggle;
     public static bool useWords = false;
+    public enum DifficultyEnum { Easy, Medium, Hard }
+    public static DifficultyEnum difficulty;
 
     public void Start()
     {
@@ -32,6 +34,7 @@ public class DifficultySelection : MonoBehaviour
         DominoGenerator.randomDecoyCount = 3;
         DominoGenerator.halfBlankDecoyCount = 1;
         DominoGenerator.edgeDecoyCount = 1;
+        difficulty = DifficultyEnum.Easy;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
@@ -44,6 +47,7 @@ public class DifficultySelection : MonoBehaviour
         DominoGenerator.randomDecoyCount = 3;
         DominoGenerator.halfBlankDecoyCount = 3;
         DominoGenerator.edgeDecoyCount = 3;
+        difficulty = DifficultyEnum.Medium;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
@@ -56,6 +60,7 @@ public class DifficultySelection : MonoBehaviour
         DominoGenerator.randomDecoyCount = 2;
         DominoGenerator.halfBlankDecoyCount = 3;
         DominoGenerator.edgeDecoyCount = 5;
+        difficulty = DifficultyEnum.Hard;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 

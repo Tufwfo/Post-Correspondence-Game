@@ -10,8 +10,11 @@ public class ScoreManager : MonoBehaviour
     public TMP_Text scoreText;
     public TMP_Text highscoreText;
 
+    public string difficulty;
+ 
     static int score = 0;
-    float potentialScore = 200;
+    float potentialScore = 250;
+
 
     private void Awake()
     {
@@ -22,6 +25,23 @@ public class ScoreManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        difficulty = DifficultySelection.difficulty.ToString();
+        switch (difficulty)
+        {
+            case "Easy":
+                potentialScore = 100;
+                break;
+            case "Medium":
+                potentialScore = 250;
+                break;
+            case "Hard":
+                potentialScore = 500;
+                break;
+            default:
+                potentialScore = 250;
+                break;
+
+        }
         score = PlayerPrefs.GetInt("Score");
         scoreText.text = "Score: " + score.ToString() + "<color=#00dd00ff> +" + Mathf.FloorToInt(potentialScore).ToString() + "</color>";
     }
