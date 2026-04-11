@@ -9,7 +9,7 @@ public class DifficultySelection : MonoBehaviour
 
     public Toggle useLettersToggle;
     public Toggle useWordsToggle;
-    public static bool useWords = true;
+    public static bool useWords = false;
 
     public void Start()
     {

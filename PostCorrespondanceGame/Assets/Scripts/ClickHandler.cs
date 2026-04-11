@@ -19,7 +19,8 @@ public class ClickHandler : MonoBehaviour, IPointerClickHandler
         {
             slot = slotHolder.GetChild(slotHolder.childCount - 1).gameObject;
             slot.GetComponent<Slot>().CreateSlot();
-            Instantiate(transform.GetChild(0), transform.position, Quaternion.identity, slot.transform);
+            Transform newTile = Instantiate(transform.GetChild(0), transform.position, Quaternion.identity, slot.transform);
+            newTile.GetComponent<CanvasGroup>().blocksRaycasts = false;
             SolutionChecker.AddDomino(transform.GetChild(0).transform.GetChild(1).GetComponent<TMP_Text>().text,
                         transform.GetChild(0).transform.GetChild(2).GetComponent<TMP_Text>().text);
         }

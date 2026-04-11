@@ -29,6 +29,7 @@ public class Hint : MonoBehaviour
                 }
             }
         }
+        ScoreManager.instance.reducePotentialScore();
     }
 
     public static void ResetHint()

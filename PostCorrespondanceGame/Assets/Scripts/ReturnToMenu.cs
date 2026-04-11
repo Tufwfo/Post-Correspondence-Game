@@ -7,6 +7,15 @@ public class ReturnToMenu : MonoBehaviour
 {
     public void Menu()
     {
+        if (GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        {
+            ScoreManager.instance.updateScore();
+        }
+        else
+        {
+            ScoreManager.instance.reduceScore();
+        }
         SceneManager.LoadScene(0);
+
     }
 }
