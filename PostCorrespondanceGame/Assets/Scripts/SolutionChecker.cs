@@ -7,6 +7,7 @@ public class SolutionChecker : MonoBehaviour
 {
     private static List<string> topSolutionSplits = new List<string>();
     private static List<string> bottomSolutionSplits = new List<string>();
+    public GameObject solutionHolder;
 
     public static void InsertDomino(int index, string topSplit, string bottomSplit)
     {
@@ -60,7 +61,32 @@ public class SolutionChecker : MonoBehaviour
         {
                 bottomSolution += item.ToString();
         }
+        
+        //print(topSolution);
+        //print(bottomSolution);
         if (string.Equals(topSolution, bottomSolution))
+        {
+            //GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    //weird unpredictable bug was happening with the above code. this is much less efficient but much less likely to break
+    public bool NewCheckSolution()
+    {
+        string topSolution = "";
+        string bottomSolution = "";
+        for (int i = 0; i < solutionHolder.transform.childCount - 1; i++)
+        {
+            Transform tile = solutionHolder.transform.GetChild(i).GetChild(0);
+            topSolution += tile.GetChild(1).GetComponent<TMP_Text>().text;
+            bottomSolution += tile.GetChild(2).GetComponent<TMP_Text>().text;
+        }
+        if (string.Equals(topSolution, bottomSolution) && topSolution != "" && bottomSolution != "")
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
             return true;

@@ -39,6 +39,8 @@ public class Slot : MonoBehaviour, IDropHandler
                 }
 
                 DragHandler.dominoBeingDragged.transform.SetParent(transform);
+
+                GameObject.Find("SolutionHandler").GetComponent<SolutionChecker>().NewCheckSolution();
             }
         }
         else if (transform.parent.name == "Tiles")

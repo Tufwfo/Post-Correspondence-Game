@@ -10,26 +10,29 @@ public class Hint : MonoBehaviour
     public GameObject solutionTiles;
     public void CheckSolution()
     {
-        for (int i = 0; i < solutionTiles.transform.childCount-1; i++)
+        if (!GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
         {
-            Transform tile = solutionTiles.transform.GetChild(i).GetChild(0);
-            if(tile.GetChild(3).GetComponent<TMP_Text>().text == "")
+            for (int i = 0; i < solutionTiles.transform.childCount - 1; i++)
             {
-                tile.GetChild(6).GetComponent<Image>().enabled = true;
-            }
-            else
-            {
-                if(int.Parse(tile.GetChild(3).GetComponent<TMP_Text>().text) == i + 1)
+                Transform tile = solutionTiles.transform.GetChild(i).GetChild(0);
+                if (tile.GetChild(3).GetComponent<TMP_Text>().text == "")
                 {
-                    tile.GetChild(4).GetComponent<Image>().enabled = true;
+                    tile.GetChild(6).GetComponent<Image>().enabled = true;
                 }
                 else
                 {
-                    tile.GetChild(5).GetComponent<Image>().enabled = true;
+                    if (int.Parse(tile.GetChild(3).GetComponent<TMP_Text>().text) == i + 1)
+                    {
+                        tile.GetChild(4).GetComponent<Image>().enabled = true;
+                    }
+                    else
+                    {
+                        tile.GetChild(5).GetComponent<Image>().enabled = true;
+                    }
                 }
             }
+            ScoreManager.instance.reducePotentialScore();
         }
-        ScoreManager.instance.reducePotentialScore();
     }
 
     public static void ResetHint()

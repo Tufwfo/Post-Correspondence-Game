@@ -23,6 +23,7 @@ public class ClickHandler : MonoBehaviour, IPointerClickHandler
             newTile.GetComponent<CanvasGroup>().blocksRaycasts = false;
             SolutionChecker.AddDomino(transform.GetChild(0).transform.GetChild(1).GetComponent<TMP_Text>().text,
                         transform.GetChild(0).transform.GetChild(2).GetComponent<TMP_Text>().text);
+            GameObject.Find("SolutionHandler").GetComponent<SolutionChecker>().NewCheckSolution();
         }
     }
 }
