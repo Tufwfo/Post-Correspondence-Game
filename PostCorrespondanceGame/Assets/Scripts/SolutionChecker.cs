@@ -8,38 +8,49 @@ public class SolutionChecker : MonoBehaviour
     private static List<string> topSolutionSplits = new List<string>();
     private static List<string> bottomSolutionSplits = new List<string>();
     public GameObject solutionHolder;
+    float timer;
 
+    private void Update()
+    {
+        timer += Time.deltaTime;
+        if (timer > 0.1f)
+        {
+            NewCheckSolution();
+            timer = 0;
+        }
+    }
     public static void InsertDomino(int index, string topSplit, string bottomSplit)
     {
-        print("insert");
+        /*print("insert");
         topSolutionSplits.RemoveAt(index);
         bottomSolutionSplits.RemoveAt(index);
         topSolutionSplits.Insert(index, topSplit);
         bottomSolutionSplits.Insert(index, bottomSplit);
-        CheckSolution();
+        CheckSolution();*/
     }
 
     public static void AddDomino(string topSplit, string bottomSplit)
     {
-        print("add");
+        /*print("add");
         topSolutionSplits.Add(topSplit);
         bottomSolutionSplits.Add(bottomSplit);
-        CheckSolution();
+        CheckSolution();*/
     }
 
     public static void RemoveDomino(int index) 
     {
         
-        topSolutionSplits.RemoveAt(index);
+        /*topSolutionSplits.RemoveAt(index);
         bottomSolutionSplits.RemoveAt(index);
+        CheckSolution();
         foreach (string topSplit in topSolutionSplits)
         {
-            print($"{topSplit}");
+            //print($"{topSplit}");
         }
         foreach (string bottomSplit in bottomSolutionSplits)
         {
-            print(bottomSplit);
-        }
+            //print(bottomSplit);
+        }*/
     }
 
     public static void Reset()
@@ -64,13 +75,15 @@ public class SolutionChecker : MonoBehaviour
         
         //print(topSolution);
         //print(bottomSolution);
-        if (string.Equals(topSolution, bottomSolution))
+        if (string.Equals(topSolution, bottomSolution) && topSolution != "" && bottomSolution != "")
         {
             //GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
+            //print("old checker victory: " + topSolution + " " + bottomSolution);
             return true;
         }
         else
         {
+            //print("old checker: " + topSolution + " " + bottomSolution);
             return false;
         }
     }
@@ -89,10 +102,13 @@ public class SolutionChecker : MonoBehaviour
         if (string.Equals(topSolution, bottomSolution) && topSolution != "" && bottomSolution != "")
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();
+            //print("victory");
             return true;
         }
         else
         {
+            //print("new checker: " + topSolution + " " + bottomSolution);
+            //print("not victory");
             return false;
         }
     }

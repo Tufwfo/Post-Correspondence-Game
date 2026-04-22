@@ -12,6 +12,7 @@ public class ClickHandler : MonoBehaviour, IPointerClickHandler
     public void Start()
     {
         slotHolder = GameObject.Find("Solution").transform;
+
     }
     public void OnPointerClick(PointerEventData eventData)
     {

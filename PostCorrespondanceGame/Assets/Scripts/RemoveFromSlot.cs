@@ -15,5 +15,6 @@ public class RemoveFromSlot : MonoBehaviour, IPointerClickHandler
             Destroy(transform.gameObject);
             Hint.ResetHint();
         }
+        GameObject.Find("SolutionHandler").GetComponent<SolutionChecker>().NewCheckSolution();
     }
 }
