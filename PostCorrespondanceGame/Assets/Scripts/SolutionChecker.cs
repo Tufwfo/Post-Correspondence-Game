@@ -99,6 +99,8 @@ public class SolutionChecker : MonoBehaviour
             topSolution += tile.GetChild(1).GetComponent<TMP_Text>().text;
             bottomSolution += tile.GetChild(2).GetComponent<TMP_Text>().text;
         }
+        //GameObject.Find("TopSolution").GetComponent<TMP_Text>().text = topSolution;
+        //GameObject.Find("BottomSolution").GetComponent<TMP_Text>().text = bottomSolution;
         if (string.Equals(topSolution, bottomSolution) && topSolution != "" && bottomSolution != "")
         {
             GameObject.Find("Win Text").GetComponent<WinText>().EnableText();

@@ -8,7 +8,7 @@ public class NewGameButton : MonoBehaviour
     public GameObject confirmationScreen;
     public void Confirmation()
     {
-        if (!GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        if (!GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
             confirmationScreen.SetActive(true);
         }
@@ -20,13 +20,13 @@ public class NewGameButton : MonoBehaviour
 
     public void RestartGame()
     {
-        if (GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        if (GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
-            ScoreManager.instance.updateScore();
+            ScoreManager.instance.UpdateScore();
         }
         else
         {
-            ScoreManager.instance.reduceScore();
+            ScoreManager.instance.ReduceScore();
         }
         SceneManager.LoadScene(SceneManager.GetActiveScene().name); // loads current scene
         SolutionChecker.Reset();

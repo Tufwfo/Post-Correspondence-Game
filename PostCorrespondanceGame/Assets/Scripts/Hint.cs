@@ -10,7 +10,7 @@ public class Hint : MonoBehaviour
     public GameObject solutionTiles;
     public void CheckSolution()
     {
-        if (!GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        if (!GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
             for (int i = 0; i < solutionTiles.transform.childCount - 1; i++)
             {
@@ -31,7 +31,7 @@ public class Hint : MonoBehaviour
                     }
                 }
             }
-            ScoreManager.instance.reducePotentialScore();
+            ScoreManager.instance.ReducePotentialScore();
         }
     }
 

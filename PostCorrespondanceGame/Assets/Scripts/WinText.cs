@@ -21,7 +21,7 @@ public class WinText : MonoBehaviour
         GetComponent<TMP_Text>().enabled = false;
     }
 
-    public bool isTextEnabled()
+    public bool IsTextEnabled()
     {
         return GetComponent<TMP_Text>().isActiveAndEnabled;
     }

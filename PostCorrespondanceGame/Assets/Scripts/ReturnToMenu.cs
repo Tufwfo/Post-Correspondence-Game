@@ -5,17 +5,23 @@ using UnityEngine.SceneManagement;
 
 public class ReturnToMenu : MonoBehaviour
 {
+    public GameObject confirmationScreen;
     public void Menu()
     {
-        if (GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        if (GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
-            ScoreManager.instance.updateScore();
+            ScoreManager.instance.UpdateScore();
+            SceneManager.LoadScene(0);
         }
         else
         {
-            ScoreManager.instance.reduceScore();
+            confirmationScreen.SetActive(true);
         }
-        SceneManager.LoadScene(0);
+    }
 
+    public void ConfirmReturnToMenu()
+    {
+        ScoreManager.instance.ReduceScore();
+        SceneManager.LoadScene(0);
     }
 }

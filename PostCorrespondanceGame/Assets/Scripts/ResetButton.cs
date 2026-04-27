@@ -6,7 +6,7 @@ public class ResetButton : MonoBehaviour
 {
     public GameObject slotHolder;
 
-    public void resetBoard()
+    public void ResetBoard()
     {
         for(int i = slotHolder.transform.childCount - 2; i > -1; i--)
         {

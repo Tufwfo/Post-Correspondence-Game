@@ -8,12 +8,10 @@ public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager instance;
     public TMP_Text scoreText;
-    public TMP_Text highscoreText;
 
-    public string difficulty;
  
     static int score = 0;
-    float potentialScore = 250;
+    float potentialScore = 240;
 
 
     private void Awake()
@@ -25,20 +23,20 @@ public class ScoreManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        difficulty = DifficultySelection.difficulty.ToString();
+        string difficulty = DifficultySelection.difficulty.ToString();
         switch (difficulty)
         {
             case "Easy":
-                potentialScore = 100;
+                potentialScore = 60;
                 break;
             case "Medium":
-                potentialScore = 250;
+                potentialScore = 240;
                 break;
             case "Hard":
-                potentialScore = 500;
+                potentialScore = 480;
                 break;
             default:
-                potentialScore = 250;
+                potentialScore = 240;
                 break;
 
         }
@@ -49,31 +47,31 @@ public class ScoreManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (potentialScore > 10 && !GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        if (potentialScore > 10 && !GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
             potentialScore -= Time.deltaTime;
         }
-        else if (!GameObject.Find("Win Text").GetComponent<WinText>().isTextEnabled())
+        else if (!GameObject.Find("Win Text").GetComponent<WinText>().IsTextEnabled())
         {
             potentialScore = 10;
         }
         scoreText.text = "Score: " + score.ToString() + "<color=#00dd00ff> +" + Mathf.FloorToInt(potentialScore).ToString() + "</color>";
     }
 
-    public void updateScore()
+    public void UpdateScore()
     {
         score += Mathf.FloorToInt(potentialScore);
         PlayerPrefs.SetInt("Score", score);
     }
 
-    public void reduceScore()
+    public void ReduceScore()
     {
         score -= 50;
         PlayerPrefs.SetInt("Score", score);
     }
 
-    public void reducePotentialScore()
+    public void ReducePotentialScore()
     {
-        potentialScore -= 50;
+        potentialScore -= 40;
     }
 }
